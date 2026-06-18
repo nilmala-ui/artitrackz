@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, BadgeDollarSign, DatabaseZap, Flame, ShieldCheck } from "lucide-react";
 
+import { cn } from "@/lib/utils";
 import { GlobalSearch } from "@/components/search/global-search";
 import { SkinImage } from "@/components/skin/skin-image";
 import { Badge } from "@/components/ui/badge";
@@ -40,37 +41,40 @@ export function HeroSection({
             Live CS2 metadata powered by ByMykel API
           </Badge>
           
-          <h1 className="font-display text-5xl font-black leading-[0.95] tracking-tight text-foreground md:text-8xl">
+          <h1 className="font-display text-4xl font-black leading-[0.95] tracking-tight text-foreground sm:text-5xl md:text-8xl">
             CS2 skin intelligence <span className="gold-text">built for discovery.</span>
           </h1>
           
-          <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-xl">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:mt-8 md:text-xl">
             Explore the market by trend, collection, rarity, and movement. 
-            artiTrackz is the premium discovery platform for collectors who value clarity.
+            ArtiTrackz is the premium discovery platform for collectors who value clarity.
           </p>
 
           <div className="mt-10 max-w-2xl">
             <GlobalSearch items={searchIndex} />
           </div>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-3">
+          <div className="mt-12 grid gap-4 grid-cols-2 sm:grid-cols-3">
             {[
-              { icon: DatabaseZap, value: totalSkins, label: "Indexed skins" },
-              { icon: BadgeDollarSign, value: pricedSkins, label: "Curated profiles" },
-              { icon: Flame, value: "Editorial", label: "Pricing tiers" }
+              { icon: DatabaseZap, value: totalSkins, label: "Indexed" },
+              { icon: BadgeDollarSign, value: pricedSkins, label: "Curated" },
+              { icon: Flame, value: "Editorial", label: "Tiers", hideOnMobile: true }
             ].map((stat, i) => (
               <motion.div
                 key={stat.label}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.4 + i * 0.1 }}
-                className="rounded-xl border border-white/5 bg-white/[0.02] p-5 backdrop-blur-sm transition-colors hover:border-white/10"
+                className={cn(
+                  "rounded-xl border border-white/5 bg-white/[0.02] p-4 backdrop-blur-sm transition-colors hover:border-white/10 sm:p-5",
+                  stat.hideOnMobile && "hidden sm:block"
+                )}
               >
-                <stat.icon className="mb-3.5 size-5 text-primary" aria-hidden="true" />
-                <p className="font-display text-2xl font-bold">
+                <stat.icon className="mb-3 size-4 text-primary sm:mb-3.5 sm:size-5" aria-hidden="true" />
+                <p className="font-display text-xl font-bold sm:text-2xl text-foreground">
                   {typeof stat.value === "number" ? formatCompactNumber(stat.value) : stat.value}
                 </p>
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/70">{stat.label}</p>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">{stat.label}</p>
               </motion.div>
             ))}
           </div>

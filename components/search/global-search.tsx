@@ -248,43 +248,43 @@ export function GlobalSearch({
                   onMouseEnter={() => setActiveIndex(index)}
                   onClick={() => goToSkin(item)}
                 >
-                  <div className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-white/5 border border-white/5">
+                  <div className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-white/5 border border-white/5 sm:size-16">
                     {item.image ? (
                       <Image
                         src={item.image}
                         alt=""
                         fill
-                        sizes="64px"
+                        sizes="(max-width: 640px) 48px, 64px"
                         className="object-contain p-2 drop-shadow-lg"
                       />
                     ) : null}
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className={cn(
-                      "truncate font-display text-base font-bold transition-colors",
+                      "truncate font-display text-sm font-bold transition-colors sm:text-base",
                       activeIndex === index ? "text-primary" : "text-foreground"
                     )}>
                       {item.name}
                     </p>
-                    <p className="truncate text-xs font-semibold uppercase tracking-wider text-muted-foreground/60">
-                      {item.weapon} <span className="mx-1.5 opacity-30">|</span> {item.rarity}
+                    <p className="truncate text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60 sm:text-xs">
+                      {item.weapon} <span className="mx-1 opacity-30">|</span> {item.rarity}
                     </p>
                   </div>
-                  <div className="hidden text-right sm:block pr-2">
+                  <div className="text-right pr-2">
                     {typeof item.price === "number" ? (
                       <>
-                        <p className="font-display text-base font-black text-foreground">
+                        <p className="font-display text-sm font-black text-foreground sm:text-base">
                           {formatCurrency(item.price, item.price < 100 ? 2 : 0)}
                         </p>
                         <p className={cn(
-                          "text-[10px] font-black uppercase tracking-tighter",
+                          "text-[9px] font-black uppercase tracking-tighter sm:text-[10px]",
                           (item.change7d ?? 0) >= 0 ? "text-emerald-400" : "text-accent"
                         )}>
                           {(item.change7d ?? 0) >= 0 ? "▲" : "▼"} {Math.abs(item.change7d ?? 0).toFixed(1)}%
                         </p>
                       </>
                     ) : (
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">Market Data Pending</p>
+                      <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/40 sm:text-[10px]">Pending</p>
                     )}
                   </div>
                 </button>

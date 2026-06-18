@@ -112,11 +112,11 @@ export function SkinPageContent({
                 ) : null}
               </div>
               
-              <h1 className="font-display text-5xl font-black leading-[0.9] tracking-tight text-foreground md:text-8xl">
+              <h1 className="font-display text-4xl font-black leading-[0.9] tracking-tight text-foreground sm:text-5xl md:text-8xl">
                 {skin.name}
               </h1>
               
-              <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-xl">
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:mt-8 md:text-xl">
                 {skin.description}
               </p>
 
@@ -171,13 +171,13 @@ export function SkinPageContent({
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <Card className="premium-card h-full rounded-2xl p-8">
+            <Card className="premium-card h-full rounded-2xl p-5 sm:p-8">
               <div className="mb-8 flex items-center justify-between gap-4">
                 <div>
                   <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/80">
                     Market Analytics
                   </p>
-                  <h2 className="mt-2 font-display text-4xl font-black tracking-tight">Price Index</h2>
+                  <h2 className="mt-2 font-display text-3xl font-black tracking-tight sm:text-4xl">Price Index</h2>
                 </div>
                 <Badge variant={market ? "ghost" : "danger"} className="h-8">
                   {market ? "Reference Data" : "Data Missing"}
@@ -200,9 +200,9 @@ export function SkinPageContent({
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              <Card className="premium-card rounded-2xl p-8">
+              <Card className="premium-card rounded-2xl p-5 sm:p-8">
                 <p className="text-[10px] font-black uppercase tracking-[0.25em] text-primary/80 mb-6 font-display">Technical Specs</p>
-                <div className="grid gap-6 sm:grid-cols-2">
+                <div className="grid gap-6 grid-cols-1 sm:grid-cols-2">
                   <Fact label="Weapon" value={skin.weapon} icon={ShieldCheck} />
                   <Fact label="Pattern" value={skin.pattern ?? "Default"} icon={Sparkles} />
                   <Fact label="Paint index" value={skin.paintIndex ?? "Unavailable"} icon={Layers3} />
