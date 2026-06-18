@@ -122,7 +122,7 @@ export function SkinPageContent({
 
               <div className="mt-10 grid gap-4 grid-cols-2 sm:grid-cols-3">
                 <MarketStat
-                  label="Reference floor"
+                  label={market?.source === "Skinport Live" ? "Market Floor" : "Reference floor"}
                   value={formatCurrency(market?.floorPrice, market?.floorPrice && market.floorPrice < 100 ? 2 : 0)}
                   icon={BadgeDollarSign}
                 />
@@ -130,7 +130,7 @@ export function SkinPageContent({
                   label="30d movement"
                   value={formatPercent(market?.change30d)}
                   icon={TrendingUp}
-                  tone={hasPositiveMove ? "positive" : "negative"}
+                  tone={(market?.change30d ?? 0) >= 0 ? "positive" : "negative"}
                 />
                 <MarketStat
                   label="Liquidity"

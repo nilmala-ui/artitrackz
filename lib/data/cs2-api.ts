@@ -1,13 +1,15 @@
 import { slugifySkinName } from "@/lib/slug";
 import { stripHtml } from "@/lib/utils";
-import { marketRecordBySlug, marketRecords } from "@/lib/data/market-data";
-import type { ApiSkin, SearchSkin, Skin } from "@/types/skin";
+import { marketRecords } from "@/lib/data/market-data";
+import { fetchLiveMarketData } from "@/lib/data/market-service";
+import type { ApiSkin, MarketRecord, SearchSkin, Skin } from "@/types/skin";
 
 export const CS2_SKINS_URL =
   "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/skins.json";
 
-function mapApiSkin(apiSkin: ApiSkin): Skin {
+function mapApiSkin(apiSkin: ApiSkin, liveMarketMap: Map<string, Partial<MarketRecord>>): Skin {
   const slug = slugifySkinName(apiSkin.name);
+  const liveData = liveMarketMap.get(slug);
 
   return {
     id: apiSkin.id,
@@ -44,7 +46,7 @@ function mapApiSkin(apiSkin: ApiSkin): Skin {
           name: crate.name ?? "Case",
           image: crate.image
         })) ?? [],
-    market: marketRecordBySlug.get(slug)
+    market: liveData ? (liveData as MarketRecord) : undefined
   };
 }
 
@@ -72,11 +74,11 @@ function fallbackSkins(): Skin[] {
 
 export async function getAllSkins(): Promise<Skin[]> {
   try {
-    const response = await fetch(CS2_SKINS_URL, {
-      next: {
-        revalidate: 60 * 60
-      }
-    });
+    // Parallelize metadata and market data fetching
+    const [response, liveMarketMap] = await Promise.all([
+      fetch(CS2_SKINS_URL, { next: { revalidate: 3600 } }),
+      fetchLiveMarketData()
+    ]);
 
     if (!response.ok) {
       throw new Error(`CS2 API responded with ${response.status}`);
@@ -86,7 +88,7 @@ export async function getAllSkins(): Promise<Skin[]> {
     const seen = new Set<string>();
 
     return apiSkins
-      .map(mapApiSkin)
+      .map(apiSkin => mapApiSkin(apiSkin, liveMarketMap))
       .filter(skin => {
         if (seen.has(skin.slug)) {
           return false;
